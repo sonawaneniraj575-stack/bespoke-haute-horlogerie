@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0B0C0E;
+  --color-titanium: #14161A;
+  --color-ivory: #F7F5F0;
+  --color-slate-silver: #8E9299;
+  --color-rose-gold: #C88A65;
+
+  --font-serif-luxury: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans-tech: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #0B0C0E;
+  --bg-titanium: #14161A;
+  --text-ivory: #F7F5F0;
+  --text-silver: #8E9299;
+  --accent-copper: #C88A65;
+  --hairline: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-sans-tech);
+  font-weight: 300;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lenis smooth scroll base hygiene */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.font-luxury {
+  font-family: var(--font-serif-luxury);
+}
+
+.font-tech {
+  font-family: var(--font-sans-tech);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline border helpers */
+.hairline-t {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hairline-all {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle obsidian film grain for quiet vault materiality */
+.vault-grain {
+  background-image: radial-gradient(rgba(247, 245, 240, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Seamless edge vignette so macro images melt invisibly into #0B0C0E */
+.macro-vignette {
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 54%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 54%, transparent 98%);
+}
+
+/* Smooth infinite horology ticker */
+@keyframes horology-ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-horology-ticker {
+  animation: horology-ticker 42s linear infinite;
+}
+
+.animate-horology-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Bento radial spotlight tracking */
+.spotlight-cell {
+  position: relative;
+  background-color: #0B0C0E;
+  --mx: -500px;
+  --my: -500px;
+  transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    520px circle at var(--mx) var(--my),
+    rgba(200, 138, 101, 0.095),
+    rgba(247, 245, 240, 0.025) 36%,
+    transparent 62%
+  );
+  z-index: 1;
+}
+
+.spotlight-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 1px;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(200, 138, 101, 0.42),
+    transparent 60%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+}
+
+.spotlight-cell:hover::before,
+.spotlight-cell:hover::after {
+  opacity: 1;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0C0E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 138, 101, 0.32);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 138, 101, 0.6);
+}
